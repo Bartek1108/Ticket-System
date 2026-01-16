@@ -1,0 +1,83 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Zlecenia.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    #zlecenia{
+        background-color: white;
+    }
+    #buttons{
+        background-position: center;
+        text-align: center;
+    }
+</style>
+<div id="zlecenia">
+    <h1>Zlecenia</h1>
+
+    <p>
+        <a asp-page="Create" class="btn btn-primary">Stwórz nowe zlecenie</a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Zlecenie[0].Tytul_zlecenia)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Zlecenie[0].Osoba_zglaszajaca)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Zlecenie[0].Osoba_nadajaca_zgloszenie)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Zlecenie[0].Data_wprowadzenia_zgloszenia)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Zlecenie[0].Historia)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Zlecenie)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tytul_zlecenia)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Osoba_zglaszajaca)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Osoba_nadajaca_zgloszenie)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Data_wprowadzenia_zgloszenia)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Historia.ID)
+                    </td>
+                    <td>
+                        <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-primary">Edytuj</a> |
+                        <a asp-page="./Details" asp-route-id="@item.ID" class="btn btn-warning">Sprawdź</a> |
+                        <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-danger">Usuń</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div id="buttons">
+        <p><h5>Przejdź do: </h5></p>
+        <a href="https://localhost:44326/Statusy" style="color: white; background-color: darkblue">Statusy</a> |
+        <a href="https://localhost:44326/Rozwiazania" style="color: black; background-color: gray">Rozwiazania</a> |
+        <a href="https://localhost:44326/HistorieZlecen" style="color: white; background-color: brown">Historia Zleceń</a>
+    </div>
+    <div>
+        <button class="btn btn-danger"><a href="https://localhost:44326/" style="color: white;">Wyloguj</a></button>
+    </div>
+</div>

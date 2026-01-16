@@ -1,0 +1,58 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Zlecenia.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    #edit{
+        background-color: white;
+    }
+</style>
+<div id="edit">
+    <h1>Edytuj</h1>
+
+    <h4>Zlecenie</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Zlecenie.ID" />
+                <div class="form-group">
+                    <label asp-for="Zlecenie.Tytul_zlecenia" class="control-label"></label>
+                    <input asp-for="Zlecenie.Tytul_zlecenia" class="form-control" />
+                    <span asp-validation-for="Zlecenie.Tytul_zlecenia" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Zlecenie.Osoba_zglaszajaca" class="control-label"></label>
+                    <input asp-for="Zlecenie.Osoba_zglaszajaca" class="form-control" />
+                    <span asp-validation-for="Zlecenie.Osoba_zglaszajaca" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Zlecenie.Osoba_nadajaca_zgloszenie" class="control-label"></label>
+                    <input asp-for="Zlecenie.Osoba_nadajaca_zgloszenie" class="form-control" />
+                    <span asp-validation-for="Zlecenie.Osoba_nadajaca_zgloszenie" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Zlecenie.Data_wprowadzenia_zgloszenia" class="control-label"></label>
+                    <input asp-for="Zlecenie.Data_wprowadzenia_zgloszenia" class="form-control" />
+                    <span asp-validation-for="Zlecenie.Data_wprowadzenia_zgloszenia" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Zmień" class="btn btn-warning" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-page="./Index" class="btn btn-primary">Wróć</a>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,34 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Statusy.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    #details{
+        background-color: white;
+    }
+</style>
+<div id="details">
+    <h1>Sprawdź</h1>
+
+    <div>
+        <h4>Status</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Status.Tytul_statusu)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Status.Tytul_statusu)
+            </dd>
+        </dl>
+    </div>
+    <div>
+        <a asp-page="./Edit" asp-route-id="@Model.Status.ID" class="btn btn-warning">Zmień</a> |
+        <a asp-page="./Index" class="btn btn-primary">Wróć</a>
+    </div>
+</div>

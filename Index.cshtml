@@ -1,0 +1,31 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    .text-center{
+        background-color: white;
+    }
+    button{
+        background-color: blue;
+        color: white;
+    }
+</style>
+
+<div class="text-center">
+    
+        <h1>Tworzenie zleceń</h1>
+
+        <div class="text-center">
+            <h3><p>Zaloguj się jako: </p></h3>
+            <h5>Administrator: </h5><button><p><a href="https://localhost:44326/LogAdmin1" style="color: white;">Panel Administratora</a></p></button><br />
+            <h5>Użytkownik: </h5><button><p><a href="https://localhost:44326/UserLog" style="color: white;">Użytkownik</a></p></button><br />
+            <h5>Technik: </h5><button><p><a href="https://localhost:44326/TechnicLog" style="color: white;">Technik</a></p></button><br />
+        </div>
+
+</div>

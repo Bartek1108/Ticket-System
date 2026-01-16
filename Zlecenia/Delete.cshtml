@@ -1,0 +1,61 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Zlecenia.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    #delete{
+        background-color: white;
+    }
+</style>
+<div id="delete">
+    <h1>Usuń</h1>
+
+    <h3>Czy usunąć zlecenie?</h3>
+    <div>
+        <h4>Zlecenie</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Tytul_zlecenia)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Tytul_zlecenia)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Osoba_zglaszajaca)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Osoba_zglaszajaca)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Osoba_nadajaca_zgloszenie)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Osoba_nadajaca_zgloszenie)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Data_wprowadzenia_zgloszenia)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Data_wprowadzenia_zgloszenia)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Historia)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Historia.ID)
+            </dd>
+        </dl>
+
+        <form method="post">
+            <input type="hidden" asp-for="Zlecenie.ID" />
+            <input type="submit" value="Usuń" class="btn btn-danger" /> |
+            <a asp-page="./Index" class="btn btn-primary">Wróć</a>
+        </form>
+    </div>
+</div>

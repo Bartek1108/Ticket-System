@@ -1,0 +1,212 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.LogAdmin1Model
+@{
+}
+
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+        background-size: 70px 100%;
+    }
+
+    footer {
+        background-color: burlywood;
+        text-align: center;
+    }
+
+    p {
+        text-align: center;
+        color: black;
+        background-size: 80%;
+        height: 100px;
+        width: auto;
+        font-size: 40px;
+    }
+
+    #log-in {
+        background-color: blue;
+        background-size: auto;
+        text-align: center;
+        color: white;
+        width: 115px;
+        font-size: 20px;
+    }
+
+    #form {
+        background-color: azure;
+        background-size: 80%;
+        height: 100%;
+        width: auto;
+    }
+
+    #user {
+        background-color: azure;
+        text-align: center;
+    }
+
+    #password {
+        background-color: azure;
+        text-align: center;
+    }
+
+    .capt {
+        background-color: azure;
+        width: 300px;
+        height: 100px;
+        background-size: 40%;
+        height: 50%;
+        width: auto;
+    }
+
+    #mainCaptcha {
+        position: relative;
+        left: 60px;
+        top: 5px;
+    }
+
+    #refresh {
+        position: center;
+        width: 115px;
+        height: 30px;
+        bottom: 45px;
+        background-color: blue;
+        color: white;
+        text-align: center;
+        color: white;
+        width: 115px;
+        font-size: 20px;
+    }
+
+    #txtInput, #Button1 {
+        position: center;
+        left: 40px;
+        bottom: 40px;
+        text-align: center;
+        color: black;
+        width: 115px;
+        font-size: 20px;
+    }
+</style>
+
+<body onload="Captcha">
+
+    <div id="form">
+        <p>Platforma do tworzenia zleceń</p>
+        <p>Zaloguj się jako adminisator</p>
+        <form action="https://localhost:44336/AdminPage" method="post">
+            <div id="user">
+                <label for="username">Użytkownik: </label>
+                <input type="text" name="username" placeholder="username">
+                <span></span>
+            </div>
+
+            <div id="password">
+                <label for="password">Hasło: </label>
+                <input type="password" name="password" placeholder="password">
+                <span></span>
+            </div>
+
+            <p><button id="log-in"><a style="color: white;" href="https://localhost:44326/AdminPage">Zaloguj</a></button></p>
+
+        </form>
+        <div class="capt">
+
+            <p><input type="button" id="refresh" value="Odśwież" onclick="Captcha();" /></p>
+            <div class="text">
+                <h2 type="text" id="mainCaptcha"></h2>
+            </div>
+            <div class="field">
+                <input type="text" id="txtInput" />
+                <input id="Button1" type="button" value="Sprawdź" onclick="alert(ValidCaptcha());" />
+            </div>
+
+        </div>
+    </div>
+
+    <script type="text/javascript">
+    window.onload = () => {
+        this.sessionStorage.setItem("username", "admin");
+        this.sessionStorage.setItem("password", "admin");
+    }
+
+    var input = document.getElementsByTagName('input');
+    var login = document.getElementById('log-in');
+    var form = document.querySelector('form');
+    form.onsubmit = () => {return false}
+
+    login.onclick = () => {
+        if((input[0].value != "")&&(input[1].value != "")){
+            if((input[0].value == sessionStorage.getItem("username"))&&
+                (input[1].value == sessionStorage.getItem("password"))){
+                form.onsubmit = () => {return 1}
+                document.cookie = "username + input[0].value";
+                document.cookie = "username + input[1].value";
+
+            }
+            else{
+                if((input[0].value == sessionStorage.getItem("username")){
+                    input[0].nextElementSibling.textContent = "Błędne hasło";
+                    setTimeout(() => {
+                        input[0].nextElementSibling.textContent="";
+                    }, 2000);
+
+                }
+
+            }
+        }
+
+        else{
+            if(input[0].value == ""){
+                input[0].nextElementSibling.textContent="To pole jest puste!";
+                setTimeout(() => {
+                    input[0].nextElementSibling.textContent="";
+                }, 2000);
+            }
+            if(input[1].value == ""){
+                input[1].nextElementSibling.textContent="To pole jest puste!";
+                setTimeout(() => {
+                    input[1].nextElementSibling.textContent="";
+                }, 2000);
+            }
+
+        }
+    }
+
+
+    </script>
+
+
+    <script type="text/javascript">
+    function Captcha(){
+        var alpha = new Array('A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z',
+            'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',
+            '0','1','2','3','4','5','6','7','8','9');
+        var i;
+        for (i=0;i<6;i++){
+            var a = alpha[Math.floor(Math.random() * alpha.length)];
+            var b = alpha[Math.floor(Math.random() * alpha.length)];
+            var c = alpha[Math.floor(Math.random() * alpha.length)];
+            var d = alpha[Math.floor(Math.random() * alpha.length)];
+            var e = alpha[Math.floor(Math.random() * alpha.length)];
+            var f = alpha[Math.floor(Math.random() * alpha.length)];
+            var g = alpha[Math.floor(Math.random() * alpha.length)];
+        }
+        var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d + ' ' + e + ' '+ f + ' ' + g;
+        document.getElementById("mainCaptcha").innerHTML = code
+        document.getElementById("mainCaptcha").value = code
+    }
+    function ValidCaptcha(){
+        var string1 = removeSpaces(document.getElementById('mainCaptcha').value);
+        var string2 = removeSpaces(document.getElementById('txtInput').value);
+        if (string1 == string2){
+            return "Kod został wprowadzony prawidłowo!";
+        }
+        else{
+            document.write("Kod nie został wprowadzony prawidłowo. Spróbuj ponownie!");
+        }
+    }
+    function removeSpaces(string){
+        return string.split(' ').join('');
+    }
+    </script>
+</body>

@@ -1,0 +1,41 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.TechnicLogModel
+@{
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+        background-size: 70px 100%;
+    }
+
+    #userform {
+        background-color: white;
+        text-align: center;
+    }
+</style>
+<body>
+    <div id="userform">
+        <p><h1>Logujesz się jako technik:</h1></p>
+        @using (Html.BeginForm("Login_uzytkownika", "Haslo_uzytkownika"))
+        {
+            <form action="https://localhost:44326/TechnicPage" method="post">
+                <div id="user">
+                    <label for="username">Użytkownik: </label>
+                    <input type="text" name="username" placeholder="username">
+                    <span></span>
+                </div>
+
+                <div id="password">
+                    <label for="password">Hasło: </label>
+                    <input type="password" name="password" placeholder="password">
+                    <span></span>
+                </div>
+
+                <p><button id="log-in"><a href="https://localhost:44326/TechnicPage">Zaloguj</a></button></p>
+
+            </form>
+        }
+    </div>
+
+
+</body>

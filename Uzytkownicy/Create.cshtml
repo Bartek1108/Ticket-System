@@ -1,0 +1,57 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Uzytkownicy.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+
+    div {
+        background-color: white;
+    }
+</style>
+
+<h1 style="text-align: center;">Stwórz Użytkownika</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Uzytkownik.Imie_uzytkownika" class="control-label"></label>
+                <input asp-for="Uzytkownik.Imie_uzytkownika" class="form-control" />
+                <span asp-validation-for="Uzytkownik.Imie_uzytkownika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Uzytkownik.Nazwisko_uzytkownika" class="control-label"></label>
+                <input asp-for="Uzytkownik.Nazwisko_uzytkownika" class="form-control" />
+                <span asp-validation-for="Uzytkownik.Nazwisko_uzytkownika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Uzytkownik.Login_uzytkownika" class="control-label"></label>
+                <input asp-for="Uzytkownik.Login_uzytkownika" class="form-control" />
+                <span asp-validation-for="Uzytkownik.Login_uzytkownika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Uzytkownik.Haslo_uzytkownika" class="control-label"></label>
+                <input asp-for="Uzytkownik.Haslo_uzytkownika" class="form-control" />
+                <span asp-validation-for="Uzytkownik.Haslo_uzytkownika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Utwórz użytkownika" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index" class="btn btn-danger">Wróć do listy</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

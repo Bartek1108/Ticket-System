@@ -1,0 +1,44 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.UserPageModel
+@{
+}
+
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+
+    .text-center {
+        background-color: white;
+    }
+
+    button {
+        background-color: blue;
+        color: white;
+    }
+    #create{
+        background-color: green;
+    }
+    #positionofbutton {
+        background-position: left;
+        background-color: white;
+    }
+</style>
+
+<div class="text-center">
+
+    <h1>Tworzenie zleceń</h1>
+
+    <div class="text-center">
+        <h3><p>Przejdź do: </p></h3>
+        <h5>Zleceń: </h5><button><p><a href="https://localhost:44326/Zlecenia" style="color: white;">Zlecenia</a></p></button><br />
+        <h5>Statusów: </h5><button><p><a href="https://localhost:44326/Statusy" style="color: white;">Statusy</a></p></button><br />
+        <h5>Rozwiązań: </h5><button><p><a href="https://localhost:44326/Rozwiazania" style="color: white;">Rozwiazania</a></p></button><br />
+        <h5>Historii Zleceń: </h5><button><p><a href="https://localhost:44326/HistorieZlecen" style="color: white;">Historia Zleceń</a></p></button><br />
+        <h5>Utwórz Zlecenie: </h5><button id="create"><p><a href="https://localhost:44326/Zlecenia/Create" style="color: white;">Utwórz Zlecenie</a></p></button><br />
+    </div>
+
+</div>
+<div id="positionofbutton">
+    <button class="btn btn-danger"><a href="https://localhost:44326/System" style="color: white;">Wróć do systemu</a></button>
+</div>

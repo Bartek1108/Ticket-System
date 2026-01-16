@@ -1,0 +1,58 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Zlecenia.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    #details{
+        background-color: white;
+    }
+</style>
+<div id="details">
+    <h1>Zoabcz</h1>
+
+    <div>
+        <h4>Zlecenie</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Tytul_zlecenia)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Tytul_zlecenia)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Osoba_zglaszajaca)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Osoba_zglaszajaca)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Osoba_nadajaca_zgloszenie)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Osoba_nadajaca_zgloszenie)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Data_wprowadzenia_zgloszenia)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Data_wprowadzenia_zgloszenia)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Zlecenie.Historia)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Zlecenie.Historia.ID)
+            </dd>
+        </dl>
+    </div>
+    <div>
+        <a asp-page="./Edit" asp-route-id="@Model.Zlecenie.ID" class="btn btn-warning">Zmień</a> |
+        <a asp-page="./Index" class="btn btn-primary">Wróć</a>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Uzytkownicy.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    #user{
+        background-color: white;
+    }
+</style>
+<div id="user">
+    <h1>Użytkownicy</h1>
+
+    <p>
+        <a asp-page="Create" class="btn btn-primary">Stwórz nowego użytkownika</a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Uzytkownik[0].Imie_uzytkownika)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Uzytkownik[0].Nazwisko_uzytkownika)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Uzytkownik[0].Login_uzytkownika)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Uzytkownik[0].Haslo_uzytkownika)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Uzytkownik)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Imie_uzytkownika)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nazwisko_uzytkownika)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Login_uzytkownika)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Haslo_uzytkownika)
+                    </td>
+                    <td>
+                        <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-primary">Edytuj</a> |
+                        <a asp-page="./Details" asp-route-id="@item.ID" class="btn btn-warning">Zobacz</a> |
+                        <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-danger">Usuń</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div>
+        <button class="btn btn-danger"><a href="https://localhost:44326/" style="color: white;">Wyloguj</a></button>
+        <button class="btn btn-danger"><a href="https://localhost:44326/AdminPage" style="color: white;">Wróć do panelu Administratora</a></button>
+    </div>
+</div>

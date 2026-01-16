@@ -1,0 +1,45 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Rozwiazania.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    .form-control-title {
+        width: 210%;
+        height: 100px;
+    }
+
+    div {
+        background-color: white;
+    }
+</style>
+<h1>Stwórz rozwiązanie</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Rozwiazanie.Tytul_rozwiazania" class="control-label"></label>
+                <input asp-for="Rozwiazanie.Tytul_rozwiazania" class="form-control-title" />
+                <span asp-validation-for="Rozwiazanie.Tytul_rozwiazania" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Stwórz rozwiązanie" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index" class="btn btn-danger">Wróć do poprzedniej strony</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

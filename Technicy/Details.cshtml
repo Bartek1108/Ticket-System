@@ -1,0 +1,52 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Technicy.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    #details{
+        background-color: white;
+    }
+</style>
+<div id="details">
+    <h1>Zobacz</h1>
+
+    <div>
+        <h4>Technika</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Technik.Imie_technika)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Technik.Imie_technika)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Technik.Nazwisko_technika)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Technik.Nazwisko_technika)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Technik.Login_uzytkownika)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Technik.Login_uzytkownika)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Technik.Haslo_uzytkownika)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Technik.Haslo_uzytkownika)
+            </dd>
+        </dl>
+    </div>
+    <div>
+        <a asp-page="./Edit" asp-route-id="@Model.Technik.ID" class="btn btn-warning">Zmień</a> |
+        <a asp-page="./Index" class="btn btn-primary">Wróć</a>
+    </div>
+</div>

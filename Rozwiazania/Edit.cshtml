@@ -1,0 +1,48 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Rozwiazania.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    #edit{
+        background-color: white;
+    }
+    .form-control{
+        width: 210%;
+        height: 100px;
+    }
+</style>
+<div id="edit">
+    <h1>Edit</h1>
+
+    <h4>Rozwiazanie</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Rozwiazanie.ID" />
+                <div class="form-group">
+                    <label asp-for="Rozwiazanie.Tytul_rozwiazania" class="control-label"></label>
+                    <input asp-for="Rozwiazanie.Tytul_rozwiazania" class="form-control" />
+                    <span asp-validation-for="Rozwiazanie.Tytul_rozwiazania" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Edytuj" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-page="./Index" class="btn btn-primary">Wróć</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,57 @@
+﻿@page
+@model Algorytm_Zlecenie.Pages.Technicy.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+<style type="text/css">
+    body {
+        background-color: cornflowerblue;
+    }
+    
+
+    div {
+        background-color: white;
+    }
+</style>
+<h1 style="text-align: center;">Stwórz Technika</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Technik.Imie_technika" class="control-label"></label>
+                <input asp-for="Technik.Imie_technika" class="form-control" />
+                <span asp-validation-for="Technik.Imie_technika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Technik.Nazwisko_technika" class="control-label"></label>
+                <input asp-for="Technik.Nazwisko_technika" class="form-control" />
+                <span asp-validation-for="Technik.Nazwisko_technika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Technik.Login_uzytkownika" class="control-label"></label>
+                <input asp-for="Technik.Login_uzytkownika" class="form-control" />
+                <span asp-validation-for="Technik.Login_uzytkownika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Technik.Haslo_uzytkownika" class="control-label"></label>
+                <input asp-for="Technik.Haslo_uzytkownika" class="form-control" />
+                <span asp-validation-for="Technik.Haslo_uzytkownika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Stwórz Technika" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index" class="btn btn-danger">Wróć do poprzedniej strony</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
